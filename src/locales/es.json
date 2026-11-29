@@ -1023,6 +1023,235 @@
     "ia": "Hola, les escribo desde adini.com.ar/ia. Quería consultarles por agentes de IA.",
     "dev": "Hola, les escribo desde adini.com.ar/dev. Quería consultarles por desarrollo de software.",
     "infra": "Hola, les escribo desde adini.com.ar/infra. Quería consultarles por infraestructura y cloud.",
-    "tema": "Hola, les escribo desde {{pagina}}. Quería consultarles por {{tema}}."
+    "tema": "Hola, les escribo desde {{pagina}}. Quería consultarles por {{tema}}.",
+    "sandbox": "Hola, les escribo desde adini.com.ar/sandbox. Probé el agente de la demo y quería consultarles por un agente para mi empresa."
+  },
+  "sandbox": {
+    "tienda": "Tienda Ejemplo",
+    "header": {
+      "etiqueta": "Agente en vivo",
+      "volver": "Volver a adini.com.ar"
+    },
+    "intro": {
+      "eyebrow": "Sandbox · Tienda Ejemplo, una tienda ficticia",
+      "titulo": "Probá un agente de IA en vivo",
+      "texto": "Escribile como si fueras cliente y mirá, paso a paso, cómo usa sus skills, busca en los documentos y opera el sistema de la tienda.",
+      "mensajes": "Mensajes restantes",
+      "restantes": "{{restantes}} de {{total}}",
+      "reiniciar": "Reiniciar"
+    },
+    "chat": {
+      "titulo": "Chat",
+      "rol": "Vos sos el cliente",
+      "bienvenida": "¡Hola! Soy el asistente de Tienda Ejemplo. Te ayudo con pedidos, envíos, devoluciones y reembolsos. ¿Qué necesitás?",
+      "probaEscenario": "Probá un escenario",
+      "tuMensaje": "Tu mensaje",
+      "placeholder": "Escribí tu consulta…",
+      "placeholderEsperando": "Esperando la aprobación…",
+      "enviar": "Enviar mensaje",
+      "privacidad": "No ingreses datos personales: es una demo.",
+      "trabajando": "El agente está trabajando",
+      "esperandoAprobacion": "El agente espera la aprobación del supervisor",
+      "fuentes": "Fuentes",
+      "avisos": {
+        "rate_limited": "Vas muy rápido: esperá unos segundos y volvé a intentar.",
+        "busy": "El agente todavía está respondiendo el mensaje anterior.",
+        "turnstile_failed": "No pudimos verificar que seas una persona. Recargá la página y probá de nuevo.",
+        "turnstile_timeout": "La verificación está tardando. Probá de nuevo en unos segundos.",
+        "approval_not_pending": "Ese reembolso ya no está pendiente.",
+        "invalid_request": "El mensaje no es válido.",
+        "network": "No pudimos conectarnos con el agente. Probá de nuevo."
+      }
+    },
+    "escenarios": {
+      "reembolso": {
+        "titulo": "Pedir un reembolso",
+        "detalle": "Pedido #1042: la lámpara llegó rota",
+        "mensaje": "Quiero un reembolso del pedido #1042. La lámpara llegó con el vidrio roto."
+      },
+      "politica": {
+        "titulo": "Consultar una política",
+        "detalle": "¿Puedo devolver algo que ya usé?",
+        "mensaje": "¿Puedo devolver algo que ya usé?"
+      },
+      "aprobacion": {
+        "titulo": "Reembolso con aprobación",
+        "detalle": "Pedido #1051 por $148.500",
+        "mensaje": "Quiero un reembolso del pedido #1051. El sillón vino con una mancha en la tela que no sale."
+      },
+      "estado": {
+        "titulo": "Estado de un pedido",
+        "detalle": "¿Dónde está el pedido #1060?",
+        "mensaje": "¿Dónde está mi pedido #1060? Ya debería haber llegado."
+      }
+    },
+    "agente": {
+      "titulo": "Dentro del agente",
+      "enEspera": "En espera",
+      "trabajando": "Trabajando",
+      "resuelto": "Resuelto en {{segundos}} s",
+      "pausado": "Pausado",
+      "fallo": "No se pudo completar",
+      "explicacion": "Elegí un escenario y mirá cómo se encienden las capas que usa el agente para resolverlo.",
+      "pasoAPaso": "Paso a paso",
+      "verDetalle": "Ver detalle técnico",
+      "ocultarDetalle": "Ocultar detalle técnico",
+      "skillTexto": "Un procedimiento que la tienda le dejó escrito para estos casos.",
+      "noAplica": "no aplica",
+      "similitud": "Encuentra los fragmentos más parecidos a la pregunta, aunque no usen las mismas palabras.",
+      "descartado": "descartado",
+      "guardrail": "Frenó la consulta: {{motivo}}",
+      "aprobado": "El supervisor aprobó el reembolso {{id}}",
+      "rechazado": "El supervisor rechazó el reembolso {{id}}",
+      "respondio": "Le respondió al cliente",
+      "capas": {
+        "instrucciones": { "titulo": "Instrucciones", "texto": "Las reglas del negocio: qué puede hacer, qué no y cómo hablarle al cliente." },
+        "skill": { "titulo": "Skills", "texto": "Procedimientos paso a paso que carga solo cuando los necesita, como «Gestionar reembolso»." },
+        "documentos": { "titulo": "Documentos (RAG)", "texto": "Busca en las políticas de la tienda y te muestra de dónde sacó cada respuesta." },
+        "herramientas": { "titulo": "Herramientas", "texto": "Acciones sobre el sistema de la tienda: buscar un pedido, crear un reembolso." },
+        "aprobacion": { "titulo": "Aprobación humana", "texto": "Las decisiones sensibles esperan el OK de una persona antes de ejecutarse." },
+        "respuesta": { "titulo": "Respuesta", "texto": "Arma la respuesta con lo que hizo y lo que encontró, y cita sus fuentes." }
+      },
+      "estadoCapa": {
+        "idle": "En espera",
+        "pending": "Pendiente",
+        "active": "Ahora",
+        "done": "Listo",
+        "skipped": "No hizo falta",
+        "waiting": "Esperando",
+        "blocked": "Frenó la consulta"
+      },
+      "herramientas": {
+        "cargar_skill": "Cargando la skill…",
+        "buscar_pedido": "Buscando el pedido…",
+        "buscar_en_politicas": "Buscando en las políticas…",
+        "crear_reembolso": "Creando el reembolso…",
+        "derivar_a_humano": "Derivando el caso a una persona…",
+        "marcar_fuera_de_alcance": "Revisando si la consulta corresponde…"
+      },
+      "etiquetas": {
+        "skill": "Skill",
+        "documentos": "Documentos",
+        "herramientas": "Herramienta",
+        "instrucciones": "Instrucciones",
+        "aprobacion": "Aprobación"
+      }
+    },
+    "aprobacion": {
+      "titulo": "Necesita tu aprobación",
+      "rol": "Ahora hacés de supervisor de Tienda Ejemplo.",
+      "accion": "Acción",
+      "accionValor": "Crear reembolso",
+      "pedido": "Pedido",
+      "monto": "Monto",
+      "motivo": "Motivo",
+      "regla": "Regla",
+      "reglaValor": "Reembolsos de más de {{monto}}",
+      "aprobar": "Aprobar reembolso",
+      "rechazar": "Rechazar",
+      "nota": "El agente quedó pausado en este paso: no crea el reembolso hasta que decidas."
+    },
+    "sistema": {
+      "tabs": {
+        "tienda": "Sistema de la tienda",
+        "documentos": "Documentos",
+        "observabilidad": "Observabilidad"
+      },
+      "pedidos": "Pedidos",
+      "nPedidos": "{{count}} pedidos",
+      "columnas": {
+        "id": "#",
+        "pedido": "Pedido",
+        "monto": "Monto",
+        "estado": "Estado"
+      },
+      "estados": {
+        "preparando": "Preparando",
+        "en_camino": "En camino",
+        "entregado": "Entregado",
+        "reembolso_pendiente": "Reembolso pendiente",
+        "reembolsado": "Reembolsado"
+      },
+      "reembolsos": "Reembolsos",
+      "sinReembolsos": "Todavía no hay reembolsos en esta sesión.",
+      "estadosReembolso": {
+        "aprobado": "Aprobado",
+        "pendiente_aprobacion": "Esperando aprobación",
+        "rechazado": "Rechazado"
+      },
+      "reembolsoDe": "pedido {{id}}",
+      "creadoPorAgente": "{{motivo}} · creado por el agente",
+      "cambio": "El agente acaba de cambiar el pedido {{id}}",
+      "ficticios": "Datos ficticios: vuelven a su estado inicial en cada sesión.",
+      "cargando": "Cargando la tienda…"
+    },
+    "documentos": {
+      "politicas": "Políticas",
+      "soloLectura": "Solo lectura",
+      "nota": "El agente solo lee estos documentos: nadie los puede modificar desde el sandbox.",
+      "cargando": "Cargando las políticas…"
+    },
+    "traza": {
+      "vacia": "Mandá un mensaje y acá vas a ver cuánto tardó cada paso, cuántos tokens usó y cuánto costó.",
+      "titulo": "Traza del último mensaje",
+      "duracion": "Duración",
+      "pasos": "Pasos",
+      "tokens": "Tokens",
+      "costo": "Costo",
+      "leyenda": {
+        "llm": "Modelo (LLM)",
+        "tool": "Herramienta",
+        "rag": "Documentos (RAG)"
+      },
+      "tokensDetalle": "{{entrada}} de entrada · {{salida}} de salida",
+      "latencia": "Latencia",
+      "nota": "Así monitoreamos los agentes en producción: cada paso queda registrado con su tiempo, tokens y costo, sin datos personales."
+    },
+    "cierre": {
+      "daily_limit": {
+        "titulo": "Llegaste al tope de hoy",
+        "texto": "Usaste las sesiones del día. El sandbox se reinicia mañana. Si querés ver más, te lo mostramos con tu caso."
+      },
+      "unavailable": {
+        "titulo": "Por el momento el sandbox no está disponible",
+        "texto": "Mientras tanto, contanos qué querés automatizar y te mostramos un agente funcionando en una llamada."
+      },
+      "expired": {
+        "titulo": "Tu sesión terminó",
+        "texto": "Las sesiones duran 30 minutos. Podés abrir una nueva: la tienda vuelve a su estado inicial."
+      },
+      "exhausted": {
+        "titulo": "Usaste los {{total}} mensajes de esta sesión",
+        "texto": "Abrí una nueva sesión o contanos tu caso y lo vemos juntos."
+      },
+      "completed": {
+        "titulo": "Recorriste los 4 escenarios",
+        "texto": "Skills, documentos, herramientas y aprobación humana: lo mismo lo armamos con los procesos y sistemas de tu empresa."
+      },
+      "nuevaSesion": "Abrir una nueva sesión",
+      "quedanHoy_one": "Te queda {{count}} sesión hoy.",
+      "quedanHoy_other": "Te quedan {{count}} sesiones hoy."
+    },
+    "cta": {
+      "titulo": "¿Querés un agente así para tu empresa?",
+      "texto": "Lo diseñamos con tus procesos, tus documentos y tus sistemas.",
+      "whatsapp": "Hablemos por WhatsApp",
+      "datos": "Dejanos tus datos"
+    },
+    "mobile": {
+      "chat": "Chat",
+      "agente": "Agente",
+      "tienda": "Tienda",
+      "vistas": "Vistas del sandbox",
+      "verAgente_one": "Ver qué hizo el agente ({{count}} paso)",
+      "verAgente_other": "Ver qué hizo el agente ({{count}} pasos)",
+      "aprobar": "Necesita tu aprobación: revisalo en Agente"
+    },
+    "banner": {
+      "etiqueta": "Demo en vivo",
+      "titulo": "Probá un agente de IA funcionando",
+      "texto": "Atendé como cliente de una tienda ficticia y mirá cómo el agente usa skills, busca en documentos y opera el sistema, paso a paso.",
+      "boton": "Probar el agente"
+    }
   }
 }

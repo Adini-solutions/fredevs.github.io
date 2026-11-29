@@ -9,6 +9,7 @@ import AISection from "../organisms/AISection";
 import CaseStudies from "../organisms/CaseStudies";
 import TrustedBy from "../organisms/TrustedBy";
 import CourseBanner from "../organisms/CourseBanner";
+import SandboxBanner from "../organisms/SandboxBanner";
 import Blog from "../organisms/Blog";
 import Footer from "../organisms/Footer";
 import WhatsAppIcon from "../molecules/WhatsAppIcon";
@@ -50,6 +51,7 @@ export default function Home() {
         <Box id="ia">
           <AISection />
         </Box>
+        <SandboxBanner origin="home" />
         <CourseBanner />
         <Box id="cases">
           <CaseStudies />
