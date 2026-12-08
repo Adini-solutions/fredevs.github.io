@@ -11,9 +11,10 @@ export function startProductAnalytics() {
     api_host: POSTHOG_HOST,
     person_profiles: "identified_only",
     autocapture: false,
-    capture_pageview: true,
+    capture_pageview: "history_change",
     session_recording: { maskAllInputs: true },
   });
+  posthog.register({ environment: process.env.NODE_ENV });
   started = true;
 }
 
@@ -22,12 +23,11 @@ export function analyticsIds() {
   return { distinctId: posthog.get_distinct_id(), posthogSessionId: posthog.get_session_id() };
 }
 
-export function track(event, properties = {}, { ga = false } = {}) {
+export function track(event, properties = {}) {
   if (started) posthog.capture(event, properties);
-  if (ga) window.gtag?.("event", event, properties);
 }
 
 export function trackSandboxLead(channel, trigger) {
-  track("cta_clicked", { channel, trigger }, { ga: true });
+  track("cta_clicked", { channel, trigger });
   window.gtag?.("event", "generate_lead", { method: "sandbox", channel });
 }

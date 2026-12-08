@@ -13,6 +13,12 @@ import { initialState, sandboxReducer } from "./sandboxState.js";
 
 const TURNSTILE_TIMEOUT_MS = 15_000;
 const HIGHLIGHT_MS = 6_000;
+const CLOSING_EVENTS = {
+  daily_limit: ["limit_reached", { type: "diario" }],
+  exhausted: ["limit_reached", { type: "mensajes" }],
+  expired: ["limit_reached", { type: "sesion_vencida" }],
+  unavailable: ["sandbox_unavailable", {}],
+};
 
 function useTurnstileToken() {
   const widgetRef = useRef(null);
@@ -82,21 +88,35 @@ export function useSandbox() {
   const stateRef = useRef(state);
   stateRef.current = state;
   const abortRef = useRef(null);
+  const trackedScenariosRef = useRef([]);
+  const trackedClosingRef = useRef(null);
   const turnstile = useTurnstileToken();
+  const closing = state.blocker ?? (state.session?.messagesLeft === 0 ? "exhausted" : null);
 
   useEffect(() => {
     startProductAnalytics();
-    track("sandbox_opened", { from: document.referrer ? new URL(document.referrer).pathname : "directo" }, { ga: true });
+    track("sandbox_opened");
     getStatus()
-      .then(({ available }) => {
-        dispatch({ type: "status_loaded", available });
-        if (!available) track("sandbox_unavailable", {}, { ga: true });
-      })
+      .then(({ available }) => dispatch({ type: "status_loaded", available }))
       .catch(() => {});
     getPreview().then((data) => dispatch({ type: "preview_loaded", ...data })).catch(() => {});
     getDocs().then(({ documents }) => dispatch({ type: "docs_loaded", documents })).catch(() => {});
     return () => abortRef.current?.abort();
   }, []);
+
+  useEffect(() => {
+    const newlyCompleted = state.completedScenarios.filter((scenario) => !trackedScenariosRef.current.includes(scenario));
+    newlyCompleted.forEach((scenario) => {
+      trackedScenariosRef.current = [...trackedScenariosRef.current, scenario];
+      track("scenario_completed", { scenario, completed_count: trackedScenariosRef.current.length });
+    });
+  }, [state.completedScenarios]);
+
+  useEffect(() => {
+    if (closing === trackedClosingRef.current) return;
+    trackedClosingRef.current = closing;
+    if (closing && CLOSING_EVENTS[closing]) track(...CLOSING_EVENTS[closing]);
+  }, [closing]);
 
   useEffect(() => {
     if (!state.changedOrderId) return undefined;
@@ -115,10 +135,8 @@ export function useSandbox() {
     const code = error?.code ?? "network";
     if (code === "daily_limit") {
       dispatch({ type: "blocked", blocker: "daily_limit" });
-      track("limit_reached", { type: "diario" }, { ga: true });
     } else if (code === "unavailable") {
       dispatch({ type: "blocked", blocker: "unavailable" });
-      track("sandbox_unavailable", {}, { ga: true });
     } else if (code === "session_expired") {
       dispatch({ type: "blocked", blocker: "expired" });
     } else if (code === "messages_exhausted") {

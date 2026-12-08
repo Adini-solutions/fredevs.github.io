@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import { LuCheck, LuChevronDown, LuChevronUp, LuClock, LuMinus, LuPause, LuShieldAlert, LuTriangleAlert, LuUserCheck } from "react-icons/lu";
 import { Appear, Eyebrow, Panel, PanelHeader, Tag, TypingDots } from "./SandboxPrimitives";
 import { track } from "../../utils/analytics";
-import { C, EASE, LAYERS, TOOL_LAYER, formatArs, layerStates, skillStepState } from "./sandboxUi";
+import { C, EASE, LAYERS, TOOL_LAYER, formatArs, formatNumber, formatSeconds, layerStates, skillStepState } from "./sandboxUi";
 
 const PILL_STYLE = {
   done: { bg: C.accentSoft, color: C.accentDark, icon: LuCheck },
-  active: { bg: C.accent, color: "white" },
+  active: { bg: "#f0f2f7", color: C.navy },
   waiting: { bg: C.amberSoft, color: C.amber, icon: LuClock },
   blocked: { bg: C.amberSoft, color: C.amber, icon: LuShieldAlert },
   pending: { bg: "#f0f2f7", color: C.muted },
@@ -29,7 +29,7 @@ function StatusTag({ turn }) {
   if (turn.status === "completed" && turn.totals) {
     return (
       <Tag bg={C.greenSoft} color={C.green} icon={LuCheck}>
-        {t("sandbox.agente.resuelto", { segundos: (turn.totals.durationMs / 1000).toFixed(1).replace(".", ",") })}
+        {t("sandbox.agente.resuelto", { segundos: formatSeconds(turn.totals.durationMs) })}
       </Tag>
     );
   }
@@ -45,19 +45,25 @@ function LayerPills({ states }) {
       {LAYERS.map(({ key }) => {
         const state = states[key];
         const style = PILL_STYLE[state];
+        const Icon = style.icon;
         return (
-          <motion.span
-            key={key}
-            layout
-            animate={state === "active" ? { scale: [1, 1.05, 1] } : { scale: 1 }}
-            transition={state === "active" ? { duration: 1.4, repeat: Infinity } : { duration: 0.3, ease: EASE }}
-            style={{ display: "inline-flex" }}
-          >
-            <Tag bg={style.bg} color={style.color} icon={style.icon} fontSize="13px" py={1.5} px={3} title={t(`sandbox.agente.estadoCapa.${state}`)}>
-              {t(`sandbox.agente.capas.${key}.titulo`)}
-              {state === "skipped" && `: ${t("sandbox.agente.estadoCapa.skipped").toLowerCase()}`}
-            </Tag>
-          </motion.span>
+          <Tag key={key} bg={style.bg} color={style.color} fontSize="13px" py={1.5} px={3} title={t(`sandbox.agente.estadoCapa.${state}`)}>
+            <AnimatePresence mode="wait" initial={false}>
+              {(Icon || state === "active") && (
+                <motion.span
+                  key={state}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: EASE }}
+                  style={{ display: "inline-flex" }}
+                >
+                  {state === "active" ? <Spinner size="xs" thickness="2px" color={C.accent} /> : <Icon size={13} />}
+                </motion.span>
+              )}
+            </AnimatePresence>
+            {t(`sandbox.agente.capas.${key}.titulo`)}
+          </Tag>
         );
       })}
     </Flex>
@@ -68,7 +74,6 @@ function LayerGuide() {
   const { t } = useTranslation();
   return (
     <Flex direction="column" gap={2.5}>
-      <Text m={0} mb={1} color={C.text}>{t("sandbox.agente.explicacion")}</Text>
       {LAYERS.map(({ key, icon: Icon }, index) => (
         <Appear key={key} delay={0.1 + index * 0.05}>
           <Flex gap={3.5} align="flex-start" p={3.5} border="1px solid" borderColor={C.line} borderRadius="xl">
@@ -173,7 +178,7 @@ function RagHits({ hits }) {
                 />
               </Box>
               <Text as="span" m={0} fontFamily="mono" fontSize="13px" textAlign="right">
-                {hit.score.toFixed(2).replace(".", ",")}
+                {formatNumber(hit.score, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </Text>
             </Box>
           );

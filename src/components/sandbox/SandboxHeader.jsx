@@ -1,22 +1,21 @@
-import { Box, Flex, Image, Link, Text } from "@chakra-ui/react";
+import { Box, Flex, Image, Link } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuArrowLeft } from "react-icons/lu";
+import { Eyebrow } from "./SandboxPrimitives";
 import { C } from "./sandboxUi";
 
 export default function SandboxHeader() {
   const { t } = useTranslation();
   return (
-    <Box as="header" bg={C.navy} color="white">
-      <Flex maxW="1376px" mx="auto" px={{ base: 4, md: 8 }} py={3} align="center" justify="space-between" gap={4} wrap="wrap">
-        <Flex align="center" gap={3.5}>
+    <Box as="header" w="100%" maxW="1376px" mx="auto" px={{ base: 4, md: 8 }} pt={2}>
+      <Flex align="center" justify="space-between" gap={4} minH="44px">
+        <Flex align="center" gap={3} minW={0}>
           <RouterLink to="/" aria-label="Adini">
-            <Image src="/assets/brand/adini-logotipo-white.svg" alt="Adini" h="26px" />
+            <Image src="/assets/brand/adini-logotipo-purple.svg" alt="Adini" h="22px" />
           </RouterLink>
-          <Box w="1px" h="22px" bg="#33465c" />
-          <Text m={0} fontSize="sm" color="#c9d3e3">
-            {t("sandbox.header.etiqueta")}
-          </Text>
+          <Box display={{ base: "none", md: "block" }} w="1px" h="18px" bg={C.border} />
+          <Eyebrow display={{ base: "none", md: "block" }}>{t("sandbox.intro.eyebrow")}</Eyebrow>
         </Flex>
         <Link
           as={RouterLink}
@@ -26,8 +25,8 @@ export default function SandboxHeader() {
           gap={1.5}
           minH="44px"
           fontSize="sm"
-          color="#c9d3e3"
-          _hover={{ color: "white", textDecoration: "none" }}
+          color={C.muted}
+          _hover={{ color: C.navy, textDecoration: "none" }}
         >
           <LuArrowLeft />
           {t("sandbox.header.volver")}

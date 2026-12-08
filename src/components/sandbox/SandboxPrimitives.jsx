@@ -2,6 +2,14 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { C, EASE } from "./sandboxUi";
 
+const SCROLLBAR_THUMB = "#c9d2e3";
+const THIN_SCROLLBARS = {
+  "& *": { scrollbarWidth: "thin", scrollbarColor: `${SCROLLBAR_THUMB} transparent` },
+  "& *::-webkit-scrollbar": { width: "6px", height: "6px" },
+  "& *::-webkit-scrollbar-track": { background: "transparent" },
+  "& *::-webkit-scrollbar-thumb": { background: SCROLLBAR_THUMB, borderRadius: "999px" },
+};
+
 export function Panel({ label, children, ...props }) {
   return (
     <Flex
@@ -15,6 +23,7 @@ export function Panel({ label, children, ...props }) {
       overflow="hidden"
       minW={0}
       boxShadow="sm"
+      sx={THIN_SCROLLBARS}
       {...props}
     >
       {children}

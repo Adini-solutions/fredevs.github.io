@@ -2,7 +2,6 @@ import { Box, Button, Flex, Text } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { LuRotateCcw } from "react-icons/lu";
-import { Eyebrow } from "./SandboxPrimitives";
 import { C, EASE } from "./sandboxUi";
 
 export default function SandboxIntro({ messagesLeft, total, onReset, resetDisabled }) {
@@ -16,22 +15,22 @@ export default function SandboxIntro({ messagesLeft, total, onReset, resetDisabl
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: EASE }}
+      w="100%"
       maxW="1376px"
       mx="auto"
       px={{ base: 4, md: 8 }}
-      pt={{ base: 6, md: 8 }}
-      pb={{ base: 5, md: 6 }}
-      gap={6}
+      pt={2}
+      pb={4}
+      gap={{ base: 4, md: 6 }}
       wrap="wrap"
       align="flex-end"
       justify="space-between"
     >
-      <Box maxW="760px">
-        <Eyebrow mb={2}>{t("sandbox.intro.eyebrow")}</Eyebrow>
-        <Text as="h1" m={0} mb={2} fontSize={{ base: "2xl", md: "4xl" }} fontWeight="800" lineHeight="1.15" color={C.navy}>
+      <Box maxW="880px">
+        <Text as="h1" m={0} mb={1} fontSize={{ base: "2xl", md: "3xl" }} fontWeight="800" lineHeight="1.15" color={C.navy}>
           {t("sandbox.intro.titulo")}
         </Text>
-        <Text m={0} color={C.text} fontSize={{ base: "md", md: "lg" }}>
+        <Text m={0} color={C.text} fontSize="md">
           {t("sandbox.intro.texto")}
         </Text>
       </Box>

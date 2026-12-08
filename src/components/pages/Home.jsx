@@ -51,7 +51,7 @@ export default function Home() {
         <Box id="ia">
           <AISection />
         </Box>
-        <SandboxBanner origin="home" />
+        <SandboxBanner />
         <CourseBanner />
         <Box id="cases">
           <CaseStudies />

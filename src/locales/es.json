@@ -1027,13 +1027,12 @@
     "sandbox": "Hola, les escribo desde adini.com.ar/sandbox. Probé el agente de la demo y quería consultarles por un agente para mi empresa."
   },
   "sandbox": {
-    "tienda": "Tienda Ejemplo",
+    "tienda": "Tienda Ficticia",
     "header": {
-      "etiqueta": "Agente en vivo",
       "volver": "Volver a adini.com.ar"
     },
     "intro": {
-      "eyebrow": "Sandbox · Tienda Ejemplo, una tienda ficticia",
+      "eyebrow": "Sandbox · Tienda Ficticia",
       "titulo": "Probá un agente de IA en vivo",
       "texto": "Escribile como si fueras cliente y mirá, paso a paso, cómo usa sus skills, busca en los documentos y opera el sistema de la tienda.",
       "mensajes": "Mensajes restantes",
@@ -1043,7 +1042,7 @@
     "chat": {
       "titulo": "Chat",
       "rol": "Vos sos el cliente",
-      "bienvenida": "¡Hola! Soy el asistente de Tienda Ejemplo. Te ayudo con pedidos, envíos, devoluciones y reembolsos. ¿Qué necesitás?",
+      "bienvenida": "¡Hola! Soy el asistente de Tienda Ficticia. Te ayudo con pedidos, envíos, devoluciones y reembolsos. ¿Qué necesitás?",
       "probaEscenario": "Probá un escenario",
       "tuMensaje": "Tu mensaje",
       "placeholder": "Escribí tu consulta…",
@@ -1092,7 +1091,6 @@
       "resuelto": "Resuelto en {{segundos}} s",
       "pausado": "Pausado",
       "fallo": "No se pudo completar",
-      "explicacion": "Elegí un escenario y mirá cómo se encienden las capas que usa el agente para resolverlo.",
       "pasoAPaso": "Paso a paso",
       "verDetalle": "Ver detalle técnico",
       "ocultarDetalle": "Ocultar detalle técnico",
@@ -1139,7 +1137,7 @@
     },
     "aprobacion": {
       "titulo": "Necesita tu aprobación",
-      "rol": "Ahora hacés de supervisor de Tienda Ejemplo.",
+      "rol": "Ahora hacés de supervisor de Tienda Ficticia.",
       "accion": "Acción",
       "accionValor": "Crear reembolso",
       "pedido": "Pedido",
@@ -1182,13 +1180,11 @@
       "reembolsoDe": "pedido {{id}}",
       "creadoPorAgente": "{{motivo}} · creado por el agente",
       "cambio": "El agente acaba de cambiar el pedido {{id}}",
-      "ficticios": "Datos ficticios: vuelven a su estado inicial en cada sesión.",
       "cargando": "Cargando la tienda…"
     },
     "documentos": {
       "politicas": "Políticas",
       "soloLectura": "Solo lectura",
-      "nota": "El agente solo lee estos documentos: nadie los puede modificar desde el sandbox.",
       "cargando": "Cargando las políticas…"
     },
     "traza": {
@@ -1249,9 +1245,17 @@
     },
     "banner": {
       "etiqueta": "Demo en vivo",
-      "titulo": "Probá un agente de IA funcionando",
-      "texto": "Atendé como cliente de una tienda ficticia y mirá cómo el agente usa skills, busca en documentos y opera el sistema, paso a paso.",
-      "boton": "Probar el agente"
+      "titulo": "Probá un agente de IA atendiendo una tienda",
+      "texto": "Escribile como cliente y mirá en tiempo real qué consulta, qué decide y cuándo le pide el OK a una persona.",
+      "boton": "Probar el agente",
+      "chat": "Chat de soporte",
+      "mensaje": "Quiero un reembolso del pedido #1042. La lámpara llegó rota.",
+      "pasos": [
+        { "texto": "Cargó la skill de reembolsos", "etiqueta": "Skill" },
+        { "texto": "Buscó el pedido #1042", "etiqueta": "Herramienta" },
+        { "texto": "Leyó la política de reembolsos", "etiqueta": "RAG" },
+        { "texto": "Creando el reembolso…", "etiqueta": "Herramienta" }
+      ]
     }
   }
 }

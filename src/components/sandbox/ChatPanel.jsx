@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Box, Button, Flex, IconButton, Input, Text, VisuallyHidden } from "@chakra-ui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { LuClock, LuLock, LuSend } from "react-icons/lu";
+import { LuArrowRight, LuClock, LuLock, LuSend } from "react-icons/lu";
 import ClosingState from "./ClosingState";
 import { Appear, Eyebrow, Panel, PanelHeader, Tag, TypingDots } from "./SandboxPrimitives";
 import { SCENARIOS } from "./sandboxState";
@@ -13,7 +13,7 @@ const MAX_LENGTH = 300;
 function AgentAvatar() {
   return (
     <Flex w="32px" h="32px" borderRadius="full" bg={C.navy} color="white" align="center" justify="center" fontSize="xs" fontWeight="700" flexShrink={0}>
-      TE
+      IA
     </Flex>
   );
 }
@@ -97,7 +97,7 @@ function ScenarioCards({ onPick, disabled }) {
   const { t } = useTranslation();
   return (
     <Flex direction="column" gap={2.5} mt={1}>
-      <Eyebrow>{t("sandbox.chat.probaEscenario")}</Eyebrow>
+      <Eyebrow color={C.accentDark}>{t("sandbox.chat.probaEscenario")}</Eyebrow>
       {SCENARIOS.map((scenario, index) => {
         const Icon = SCENARIO_ICONS[scenario];
         return (
@@ -107,7 +107,7 @@ function ScenarioCards({ onPick, disabled }) {
               isDisabled={disabled}
               variant="unstyled"
               display="flex"
-              alignItems="flex-start"
+              alignItems="center"
               justifyContent="flex-start"
               gap={3}
               w="100%"
@@ -119,18 +119,19 @@ function ScenarioCards({ onPick, disabled }) {
               whiteSpace="normal"
               bg="white"
               border="1px solid"
-              borderColor={C.border}
+              borderColor={C.accentLine}
               borderRadius="xl"
-              transition="border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease"
-              _hover={{ borderColor: C.accent, bg: "#f5f8ff", transform: "translateY(-1px)" }}
+              transition="border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease"
+              _hover={{ borderColor: C.accent, bg: "#f5f8ff", boxShadow: "0 8px 18px rgba(37, 99, 235, 0.14)", transform: "translateY(-2px)" }}
             >
               <Flex w="32px" h="32px" borderRadius="lg" bg={C.accentSoft} color={C.accentDark} align="center" justify="center" flexShrink={0}>
                 <Box as={Icon} boxSize="17px" />
               </Flex>
-              <Flex direction="column">
+              <Flex direction="column" flex={1} minW={0}>
                 <Text as="span" fontWeight="700" color={C.navy}>{t(`sandbox.escenarios.${scenario}.titulo`)}</Text>
                 <Text as="span" fontSize="sm" fontWeight="400" color={C.muted}>{t(`sandbox.escenarios.${scenario}.detalle`)}</Text>
               </Flex>
+              <Box as={LuArrowRight} boxSize="18px" color={C.accent} flexShrink={0} aria-hidden />
             </Button>
           </Appear>
         );
@@ -156,8 +157,8 @@ export default function ChatPanel({ state, onSend, onRestart, restarting, ...pan
 
   useEffect(() => {
     const node = scrollRef.current;
-    if (node) node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
-  }, [messages.length, lastText, busy, pendingApproval, closing, allCompleted]);
+    if (node && (hasConversation || closing)) node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
+  }, [hasConversation, messages.length, lastText, busy, pendingApproval, closing, allCompleted]);
 
   const pick = (scenario) => onSend(t(`sandbox.escenarios.${scenario}.mensaje`), scenario);
   const submit = (event) => {
@@ -196,8 +197,8 @@ export default function ChatPanel({ state, onSend, onRestart, restarting, ...pan
             <Appear key="typing">
               <Flex gap={2.5} align="center" color={C.muted} fontSize="sm">
                 <AgentAvatar />
-                <Flex align="center" gap={2} bg="#f3f5fa" borderRadius="full" px={3.5} py={2}>
-                  {t("sandbox.chat.trabajando")}
+                <Flex align="center" bg="#f3f5fa" borderRadius="full" px={3.5} py={2}>
+                  <VisuallyHidden>{t("sandbox.chat.trabajando")}</VisuallyHidden>
                   <TypingDots />
                 </Flex>
               </Flex>
@@ -278,7 +279,7 @@ export default function ChatPanel({ state, onSend, onRestart, restarting, ...pan
               autoComplete="off"
               h="44px"
               fontSize="md"
-              borderColor="#cfd6e4"
+              borderColor={hasConversation ? "#cfd6e4" : "#93b4f5"}
               focusBorderColor={C.accent}
             />
             <IconButton

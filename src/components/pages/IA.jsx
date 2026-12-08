@@ -45,7 +45,7 @@ export default function IA() {
         <Box id="inicio">
           <Banner variant="ia" />
         </Box>
-        <SandboxBanner origin="ia" />
+        <SandboxBanner />
         <CourseBanner />
         <Box id="soluciones">
           <AgentUseCases />

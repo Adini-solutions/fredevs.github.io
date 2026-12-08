@@ -8,6 +8,7 @@ import {
   LuRotateCcw,
   LuPackage,
 } from "react-icons/lu";
+import i18n from "../../i18n.js";
 
 export const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY || "0x4AAAAAACH7eEMqIQ4uu34n";
 
@@ -74,19 +75,30 @@ export const REFUND_STATUS = {
   rechazado: { bg: "#f0f2f7", color: C.muted },
 };
 
-const ars = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+function displayLocale() {
+  return i18n.language === "en" ? "en-US" : "es-AR";
+}
 
 export function formatArs(amount) {
-  return ars.format(amount);
+  return new Intl.NumberFormat(displayLocale(), { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(amount);
+}
+
+export function formatNumber(value, options) {
+  return value.toLocaleString(displayLocale(), options);
+}
+
+export function formatSeconds(milliseconds) {
+  return formatNumber(milliseconds / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 export function formatShortDate(isoDate) {
   if (!isoDate) return "";
-  return new Date(`${isoDate}T12:00:00`).toLocaleDateString("es-AR", { day: "numeric", month: "short" });
+  return new Date(`${isoDate}T12:00:00`).toLocaleDateString(displayLocale(), { day: "numeric", month: "short" });
 }
 
 export function formatUsd(amount) {
-  return `US$ ${amount.toFixed(amount < 0.01 ? 4 : 3).replace(".", ",")}`;
+  const decimals = amount < 0.01 ? 4 : 3;
+  return `US$ ${amount.toLocaleString(displayLocale(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
 }
 
 export function layerStates(turn, pendingApproval) {

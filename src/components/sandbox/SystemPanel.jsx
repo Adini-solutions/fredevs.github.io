@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { LuActivity, LuClock, LuLock } from "react-icons/lu";
 import { Appear, Panel, Tag } from "./SandboxPrimitives";
 import { track } from "../../utils/analytics";
-import { C, EASE, ORDER_STATUS, REFUND_STATUS, formatArs, formatUsd } from "./sandboxUi";
+import { C, EASE, ORDER_STATUS, REFUND_STATUS, formatArs, formatNumber, formatSeconds, formatUsd } from "./sandboxUi";
 
 const TABS = ["tienda", "documentos", "observabilidad"];
 const SPAN_COLORS = { llm: C.accent, tool: C.navy, rag: "#c2610c" };
@@ -137,7 +137,6 @@ function StoreView({ store, changedOrderId, compact }) {
           </Flex>
         )}
       </Box>
-      <Text m={0} fontSize="xs" color={C.muted}>{t("sandbox.sistema.ficticios")}</Text>
     </Flex>
   );
 }
@@ -161,8 +160,8 @@ function DocsView({ docs, ragHits }) {
   const citedIn = (doc) => doc.secciones.map((section) => usedSections.get(section.id)).filter(Boolean);
 
   return (
-    <Flex wrap="wrap" gap={4} align="flex-start">
-      <Flex as="nav" aria-label={t("sandbox.documentos.politicas")} direction="column" gap={1} flex="1 1 160px" maxW={{ base: "100%", md: "190px" }}>
+    <Flex direction="column" gap={4}>
+      <Flex as="nav" aria-label={t("sandbox.documentos.politicas")} wrap="wrap" gap={2}>
         {docs.map((doc) => {
           const active = doc.id === current.id;
           const cited = citedIn(doc);
@@ -174,20 +173,19 @@ function DocsView({ docs, ragHits }) {
                 track("doc_opened", { doc: doc.id });
               }}
               variant="unstyled"
-              display="flex"
-              justifyContent="space-between"
+              display="inline-flex"
               alignItems="center"
               gap={2}
               h="auto"
-              minH="44px"
-              px={3}
-              textAlign="left"
-              whiteSpace="normal"
+              minH="40px"
+              px={3.5}
+              whiteSpace="nowrap"
+              fontSize="sm"
               fontWeight={active ? "700" : "500"}
-              bg={active ? "#f1f5ff" : "transparent"}
+              bg={active ? "#f1f5ff" : "white"}
               border="1px solid"
-              borderColor={active ? C.accentLine : "transparent"}
-              borderRadius="lg"
+              borderColor={active ? C.accentLine : C.border}
+              borderRadius="full"
               color={C.navy}
               aria-pressed={active}
             >
@@ -203,7 +201,7 @@ function DocsView({ docs, ragHits }) {
           );
         })}
       </Flex>
-      <Box as="article" flex="999 1 260px" minW={0}>
+      <Box as="article" minW={0}>
         <AnimatePresence mode="wait">
           <motion.div key={current.id} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.25, ease: EASE }}>
             <Flex justify="space-between" align="center" gap={2.5} mb={3} wrap="wrap">
@@ -214,7 +212,7 @@ function DocsView({ docs, ragHits }) {
               const cite = usedSections.get(section.id);
               return (
                 <Box key={section.id} mb={3.5}>
-                  <Text as="h4" m={0} mb={1} fontSize="sm" fontWeight="700">§{section.numero} {section.titulo}</Text>
+                  <Text as="h4" m={0} mb={1} fontSize="sm" fontWeight="700">{section.numero}. {section.titulo}</Text>
                   <Text m={0} fontSize="sm" color={C.text}>
                     {cite ? (
                       <Box as="mark" bg={C.highlight} color={C.navy} px="2px" borderRadius="3px">
@@ -227,7 +225,6 @@ function DocsView({ docs, ragHits }) {
                 </Box>
               );
             })}
-            <Text m={0} fontSize="xs" color={C.muted}>{t("sandbox.documentos.nota")}</Text>
           </motion.div>
         </AnimatePresence>
       </Box>
@@ -253,9 +250,9 @@ function TraceView({ turn }) {
   const duration = turn.totals?.durationMs ?? end;
   const selected = spans.find((span) => span.id === selectedId) ?? [...spans].reverse().find((span) => span.kind === "llm") ?? spans[0];
   const kpis = [
-    ["duracion", `${(duration / 1000).toFixed(1).replace(".", ",")} s`],
+    ["duracion", `${formatSeconds(duration)} s`],
     ["pasos", spans.length],
-    ["tokens", tokens.toLocaleString("es-AR")],
+    ["tokens", formatNumber(tokens)],
     ["costo", formatUsd(cost)],
   ];
 
@@ -311,7 +308,7 @@ function TraceView({ turn }) {
                   transition={{ duration: 0.5, ease: EASE, delay: index * 0.05 }}
                 />
               </Box>
-              <Text as="span" m={0} fontFamily="mono" textAlign="right">{span.durationMs.toLocaleString("es-AR")} ms</Text>
+              <Text as="span" m={0} fontFamily="mono" textAlign="right">{formatNumber(span.durationMs)} ms</Text>
             </Button>
           );
         })}
@@ -320,11 +317,11 @@ function TraceView({ turn }) {
         <Text m={0} mb={2} fontWeight="700">{selected.name}</Text>
         <Box display="grid" gridTemplateColumns="auto minmax(0,1fr)" columnGap={3.5} rowGap={1}>
           <Text m={0} color={C.muted}>{t("sandbox.traza.latencia")}</Text>
-          <Text m={0}>{selected.durationMs.toLocaleString("es-AR")} ms</Text>
+          <Text m={0}>{formatNumber(selected.durationMs)} ms</Text>
           {selected.kind === "llm" && (
             <>
               <Text m={0} color={C.muted}>{t("sandbox.traza.tokens")}</Text>
-              <Text m={0}>{t("sandbox.traza.tokensDetalle", { entrada: (selected.inputTokens ?? 0).toLocaleString("es-AR"), salida: (selected.outputTokens ?? 0).toLocaleString("es-AR") })}</Text>
+              <Text m={0}>{t("sandbox.traza.tokensDetalle", { entrada: formatNumber(selected.inputTokens ?? 0), salida: formatNumber(selected.outputTokens ?? 0) })}</Text>
               <Text m={0} color={C.muted}>{t("sandbox.traza.costo")}</Text>
               <Text m={0}>{formatUsd(selected.costUsd ?? 0)}</Text>
             </>
