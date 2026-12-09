@@ -34,6 +34,15 @@ export const PAGES = [
     },
   },
   {
+    path: "/sandbox",
+    title: "Probá un agente de IA en vivo | ADINI",
+    description:
+      "Atendé como cliente de una tienda ficticia y mirá en tiempo real cómo un agente de IA usa skills, busca en documentos, opera el sistema y pide aprobación humana.",
+    priority: "0.7",
+    changefreq: "monthly",
+    breadcrumb: "Agente en vivo",
+  },
+  {
     path: "/dev",
     title: "Desarrollo de software a medida | ADINI",
     description:

@@ -9,6 +9,7 @@ import CaseStudies from "../organisms/CaseStudies";
 import ProcessRoadmap from "../organisms/ProcessRoadmap";
 import FAQ from "../organisms/FAQ";
 import CourseBanner from "../organisms/CourseBanner";
+import SandboxBanner from "../organisms/SandboxBanner";
 import Contact from "../organisms/Contact";
 import Footer from "../organisms/Footer";
 import WhatsAppIcon from "../molecules/WhatsAppIcon";
@@ -44,6 +45,7 @@ export default function IA() {
         <Box id="inicio">
           <Banner variant="ia" />
         </Box>
+        <SandboxBanner />
         <CourseBanner />
         <Box id="soluciones">
           <AgentUseCases />

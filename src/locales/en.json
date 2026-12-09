@@ -1023,6 +1023,234 @@
     "ia": "Hi, I'm writing from adini.com.ar/ia. I'd like to ask about AI agents.",
     "dev": "Hi, I'm writing from adini.com.ar/dev. I'd like to ask about software development.",
     "infra": "Hi, I'm writing from adini.com.ar/infra. I'd like to ask about infrastructure and cloud.",
-    "tema": "Hi, I'm writing from {{pagina}}. I'd like to ask about {{tema}}."
+    "tema": "Hi, I'm writing from {{pagina}}. I'd like to ask about {{tema}}.",
+    "sandbox": "Hi, I'm writing from adini.com.ar/sandbox. I tried the demo agent and I'd like to ask about an agent for my company."
+  },
+  "sandbox": {
+    "tienda": "Tienda Ficticia",
+    "header": {
+      "volver": "Back to adini.com.ar"
+    },
+    "intro": {
+      "eyebrow": "Sandbox · Tienda Ficticia",
+      "titulo": "Try a live AI agent",
+      "texto": "Write to it as if you were a customer and watch, step by step, how it uses its skills, searches the documents and operates the store's system.",
+      "mensajes": "Messages left",
+      "restantes": "{{restantes}} of {{total}}",
+      "reiniciar": "Reset"
+    },
+    "chat": {
+      "titulo": "Chat",
+      "rol": "You're the customer",
+      "probaEscenario": "Try a scenario",
+      "tuMensaje": "Your message",
+      "placeholder": "Type your question…",
+      "placeholderEsperando": "Waiting for approval…",
+      "enviar": "Send message",
+      "privacidad": "Don't enter personal data: this is a demo.",
+      "trabajando": "The agent is working",
+      "esperandoAprobacion": "The agent is waiting for the supervisor's approval",
+      "fuentes": "Sources",
+      "avisos": {
+        "rate_limited": "You're going too fast: wait a few seconds and try again.",
+        "busy": "The agent is still answering the previous message.",
+        "turnstile_failed": "We couldn't verify that you're a person. Reload the page and try again.",
+        "turnstile_timeout": "Verification is taking a while. Try again in a few seconds.",
+        "approval_not_pending": "That refund is no longer pending.",
+        "invalid_request": "The message isn't valid.",
+        "network": "We couldn't reach the agent. Try again."
+      }
+    },
+    "escenarios": {
+      "reembolso": {
+        "titulo": "Request a refund",
+        "detalle": "Order #1042: the lamp arrived broken"
+      },
+      "politica": {
+        "titulo": "Ask about a policy",
+        "detalle": "Can I return something I've already used?"
+      },
+      "aprobacion": {
+        "titulo": "Refund that needs approval",
+        "detalle": "Order #1051 for ARS 148,500"
+      },
+      "estado": {
+        "titulo": "Order status",
+        "detalle": "Where is order #1060?"
+      }
+    },
+    "agente": {
+      "titulo": "Inside the agent",
+      "enEspera": "Idle",
+      "trabajando": "Working",
+      "resuelto": "Solved in {{segundos}} s",
+      "pausado": "Paused",
+      "fallo": "Couldn't be completed",
+      "pasoAPaso": "Step by step",
+      "verDetalle": "Show technical details",
+      "ocultarDetalle": "Hide technical details",
+      "skillTexto": "A procedure the store wrote down for these cases.",
+      "noAplica": "not applicable",
+      "similitud": "Finds the passages closest to the question, even if they don't use the same words.",
+      "descartado": "discarded",
+      "guardrail": "Stopped the request: {{motivo}}",
+      "aprobado": "The supervisor approved refund {{id}}",
+      "rechazado": "The supervisor rejected refund {{id}}",
+      "respondio": "Replied to the customer",
+      "capas": {
+        "instrucciones": { "titulo": "Instructions", "texto": "The business rules: what it can do, what it can't and how to talk to the customer." },
+        "skill": { "titulo": "Skills", "texto": "Step-by-step procedures it loads only when it needs them, like «Gestionar reembolso»." },
+        "documentos": { "titulo": "Documents (RAG)", "texto": "Searches the store's policies and shows you where each answer came from." },
+        "herramientas": { "titulo": "Tools", "texto": "Actions on the store's system: look up an order, create a refund." },
+        "aprobacion": { "titulo": "Human approval", "texto": "Sensitive decisions wait for a person's OK before they run." },
+        "respuesta": { "titulo": "Response", "texto": "Builds the answer from what it did and what it found, and cites its sources." }
+      },
+      "estadoCapa": {
+        "idle": "Idle",
+        "pending": "Pending",
+        "active": "Now",
+        "done": "Done",
+        "skipped": "Not needed",
+        "waiting": "Waiting",
+        "blocked": "Stopped the request"
+      },
+      "herramientas": {
+        "cargar_skill": "Loading the skill…",
+        "buscar_pedido": "Looking up the order…",
+        "buscar_en_politicas": "Searching the policies…",
+        "crear_reembolso": "Creating the refund…",
+        "derivar_a_humano": "Handing the case over to a person…",
+        "marcar_fuera_de_alcance": "Checking whether the request is in scope…"
+      },
+      "etiquetas": {
+        "skill": "Skill",
+        "documentos": "Documents",
+        "herramientas": "Tool",
+        "instrucciones": "Instructions",
+        "aprobacion": "Approval"
+      }
+    },
+    "aprobacion": {
+      "titulo": "Needs your approval",
+      "rol": "You're now acting as Tienda Ficticia's supervisor.",
+      "accion": "Action",
+      "accionValor": "Create refund",
+      "pedido": "Order",
+      "monto": "Amount",
+      "motivo": "Reason",
+      "regla": "Rule",
+      "reglaValor": "Refunds over {{monto}}",
+      "aprobar": "Approve refund",
+      "rechazar": "Reject",
+      "nota": "The agent is paused at this step: it won't create the refund until you decide."
+    },
+    "sistema": {
+      "tabs": {
+        "tienda": "Store system",
+        "documentos": "Documents",
+        "observabilidad": "Observability"
+      },
+      "pedidos": "Orders",
+      "nPedidos_one": "{{count}} order",
+      "nPedidos_other": "{{count}} orders",
+      "columnas": {
+        "id": "#",
+        "pedido": "Order",
+        "monto": "Amount",
+        "estado": "Status"
+      },
+      "estados": {
+        "preparando": "Preparing",
+        "en_camino": "On the way",
+        "entregado": "Delivered",
+        "reembolso_pendiente": "Refund pending",
+        "reembolsado": "Refunded"
+      },
+      "reembolsos": "Refunds",
+      "sinReembolsos": "No refunds in this session yet.",
+      "estadosReembolso": {
+        "aprobado": "Approved",
+        "pendiente_aprobacion": "Awaiting approval",
+        "rechazado": "Rejected"
+      },
+      "reembolsoDe": "order {{id}}",
+      "creadoPorAgente": "{{motivo}} · created by the agent",
+      "cambio": "The agent just changed order {{id}}",
+      "cargando": "Loading the store…"
+    },
+    "documentos": {
+      "politicas": "Policies",
+      "soloLectura": "Read only",
+      "cargando": "Loading the policies…"
+    },
+    "traza": {
+      "vacia": "Send a message and you'll see here how long each step took, how many tokens it used and how much it cost.",
+      "titulo": "Trace of the last message",
+      "duracion": "Duration",
+      "pasos": "Steps",
+      "tokens": "Tokens",
+      "costo": "Cost",
+      "leyenda": {
+        "llm": "Model (LLM)",
+        "tool": "Tool",
+        "rag": "Documents (RAG)"
+      },
+      "tokensDetalle": "{{entrada}} input · {{salida}} output",
+      "latencia": "Latency",
+      "nota": "This is how we monitor agents in production: every step is logged with its time, tokens and cost, without personal data."
+    },
+    "cierre": {
+      "daily_limit": {
+        "titulo": "You've reached today's limit",
+        "texto": "You've used today's sessions. The sandbox resets tomorrow. If you want to see more, we'll show you with your own case."
+      },
+      "unavailable": {
+        "titulo": "The sandbox isn't available right now",
+        "texto": "In the meantime, tell us what you want to automate and we'll show you an agent working on a call."
+      },
+      "expired": {
+        "titulo": "Your session ended",
+        "texto": "Sessions last 30 minutes. You can open a new one: the store goes back to its initial state."
+      },
+      "exhausted": {
+        "titulo": "You've used the {{total}} messages in this session",
+        "texto": "Open a new session or tell us about your case and we'll go over it together."
+      },
+      "completed": {
+        "titulo": "You went through all 4 scenarios",
+        "texto": "Skills, documents, tools and human approval: we build the same thing with your company's processes and systems."
+      },
+      "nuevaSesion": "Open a new session",
+      "quedanHoy_one": "You have {{count}} session left today.",
+      "quedanHoy_other": "You have {{count}} sessions left today."
+    },
+    "cta": {
+      "titulo": "Want an agent like this for your company?",
+      "texto": "We design it around your processes, your documents and your systems.",
+      "whatsapp": "Let's talk on WhatsApp",
+      "datos": "Leave us your details"
+    },
+    "mobile": {
+      "chat": "Chat",
+      "agente": "Agent",
+      "tienda": "Store",
+      "vistas": "Sandbox views",
+      "verAgente_one": "See what the agent did ({{count}} step)",
+      "verAgente_other": "See what the agent did ({{count}} steps)",
+      "aprobar": "Needs your approval: check it in Agent"
+    },
+    "banner": {
+      "etiqueta": "Live demo",
+      "titulo": "Try an AI agent serving a store",
+      "texto": "Chat with it as a customer and watch in real time what it looks up, what it decides and when it asks a person for the OK.",
+      "boton": "Try the agent",
+      "chat": "Support chat",
+      "pasos": [
+        { "texto": "Loaded the refunds skill", "etiqueta": "Skill" },
+        { "texto": "Looked up order #1042", "etiqueta": "Tool" },
+        { "texto": "Read the refund policy", "etiqueta": "RAG" },
+        { "texto": "Creating the refund…", "etiqueta": "Tool" }
+      ]
+    }
   }
 }

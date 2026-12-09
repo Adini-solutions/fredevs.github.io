@@ -2,7 +2,7 @@ import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const NUMBER = "5491144123760";
-const PAGES = { "/ia": "ia", "/dev": "dev", "/infra": "infra" };
+const PAGES = { "/ia": "ia", "/dev": "dev", "/infra": "infra", "/sandbox": "sandbox" };
 
 /**
  * Enlace de WhatsApp con un mensaje precargado que dice desde qué página
